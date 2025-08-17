@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraGlow - Formulário de Inscrição</title>
+  <style>
+    :root{
+      --bege-claro: #F5E8DC;
+      --bege-medio: #E9D2BE;
+      --marrom-escuro: #4B2E2A;
+      --marrom-medio: #6B4A3E;
+      --branco-suave: #FDFBF9;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--bege-claro);
+      color: var(--marrom-escuro);
+      line-height:1.5;
+    }
+    .wrap{
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+    .card{
+      background: var(--branco-suave);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.08);
+      border: 1px solid rgba(0,0,0,.05);
+    }
+    h1{
+      margin: 4px 0 18px;
+      font-size: 1.8rem;
+    }
+    p.lead{
+      margin-top:0;
+      color: #5b463f;
+    }
+    form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+    .field.full{ grid-column: 1 / -1; }
+    label{
+      font-weight:600;
+      font-size:.95rem;
+    }
+    input, select{
+      appearance:none;
+      background: var(--bege-medio);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius:10px;
+      padding: 12px 14px;
+      font-size:1rem;
+      outline: none;
+      transition: box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    input:focus, select:focus{
+      border-color: var(--marrom-medio);
+      box-shadow: 0 0 0 4px rgba(75,46,42,.12);
+      background: #f2decb;
+    }
+    .actions{
+      grid-column: 1 / -1;
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      margin-top: 4px;
+    }
+    button{
+      background: var(--marrom-medio);
+      color: var(--branco-suave);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background .25s ease, transform .05s ease;
+    }
+    button:hover{ background: var(--marrom-escuro); }
+    button:active{ transform: translateY(1px); }
+    .note{
+      font-size: .9rem;
+      color:#5b463f;
+      opacity:.9;
+    }
+    .success, .error{
+      display:none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight:600;
+    }
+    .success{
+      background: #e7f6ea;
+      color: #1a7f37;
+      border: 1px solid #bfe8c9;
+    }
+    .error{
+      background: #fdecea;
+      color: #b42318;
+      border: 1px solid #f5c2c0;
+    }
+    @media (max-width:640px){
+      form{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-labelledby="form-title">
+      <h1 id="form-title">Quero me cadastrar</h1>
+      <p class="lead">Preencha seus dados para receber novidades, conteúdos e ofertas da TerraGlow.</p>
+
+      <form id="signup-form" novalidate>
+        <div class="field full">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required minlength="2" placeholder="Seu nome completo" autocomplete="name" />
+        </div>
+
+        <div class="field full">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required placeholder="voce@exemplo.com" autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="cidade">Cidade</label>
+          <input id="cidade" name="cidade" type="text" required placeholder="Ex.: São Paulo" autocomplete="address-level2" />
+        </div>
+
+        <div class="field">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado" required autocomplete="address-level1">
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" aria-label="Enviar cadastro">Quero me cadastrar</button>
+          <span class="note">Prometemos não enviar spam. Você pode sair quando quiser.</span>
+        </div>
+
+        <div id="msg-success" class="success" role="status" aria-live="polite">
+          🎉 Cadastro realizado com sucesso! Em breve você receberá novidades.
+        </div>
+        <div id="msg-error" class="error" role="alert">
+          Verifique os campos destacados e tente novamente.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('msg-success');
+      const error = document.getElementById('msg-error');
+
+      function validateEmail(email){
+        // Simples validação de e-mail
+        return /^[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+$/.test(email);
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        success.style.display = 'none';
+        error.style.display = 'none';
+
+        const data = {
+          nome: form.nome.value.trim(),
+          email: form.email.value.trim(),
+          cidade: form.cidade.value.trim(),
+          estado: form.estado.value
+        };
+
+        let valid = true;
+
+        if(data.nome.length < 2){ valid = false; }
+        if(!validateEmail(data.email)){ valid = false; }
+        if(data.cidade.length < 2){ valid = false; }
+        if(!data.estado){ valid = false; }
+
+        if(!valid){
+          error.style.display = 'block';
+          return;
+        }
+
+        try{
+          // Simulação de envio: salva localmente (pode trocar por fetch/POST)
+          const list = JSON.parse(localStorage.getItem('terraglow_inscritos') || '[]');
+          list.push({ ...data, createdAt: new Date().toISOString() });
+          localStorage.setItem('terraglow_inscritos', JSON.stringify(list));
+
+          form.reset();
+          success.style.display = 'block';
+          // Foco acessível na mensagem
+          success.setAttribute('tabindex','-1');
+          success.focus();
+        }catch(err){
+          console.error(err);
+          error.style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

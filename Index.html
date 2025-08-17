@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerraGlow - Cosméticos Naturais</title>
+  <style>
+    /* ===============================
+       Paleta de Cores - TerraGlow
+       =============================== */
+    :root {
+      --bege-claro: #F5E8DC;     /* Fundo principal */
+      --bege-medio: #E9D2BE;     /* Destaques / seções */
+      --marrom-escuro: #4B2E2A;  /* Tipografia / logo */
+      --marrom-medio: #6B4A3E;   /* Detalhes / botões */
+      --branco-suave: #FDFBF9;   /* Fundo claro / áreas neutras */
+    }
+
+    /* ===============================
+       Estilos base
+       =============================== */
+    body {
+      background-color: var(--bege-claro);
+      color: var(--marrom-escuro);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      color: var(--marrom-escuro);
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    a {
+      color: var(--marrom-medio);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--marrom-escuro);
+    }
+
+    /* ===============================
+       Layout
+       =============================== */
+    header {
+      background-color: var(--branco-suave);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .btn {
+      background-color: var(--marrom-medio);
+      color: var(--branco-suave);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: var(--marrom-escuro);
+    }
+
+    /* ===============================
+       Seções
+       =============================== */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .products, .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background-color: var(--bege-medio);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background-color: var(--marrom-escuro);
+      color: var(--branco-suave);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>TerraGlow</h1>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container" id="sobre">
+    <h2>Beleza Natural e Sustentável</h2>
+    <p>A TerraGlow nasceu para transformar o cuidado com a pele em uma experiência consciente, com produtos veganos, ecológicos e cheios de vida.</p>
+    <a href="#produtos" class="btn">Conheça nossos produtos</a>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="container" id="produtos">
+    <h2>Nossos Produtos</h2>
+    <div class="products">
+      <div class="card">
+        <img src="imagens/creme_hidratante.png" alt="Creme Hidratante">
+        <h3>Creme Hidratante</h3>
+        <p>Com aloe vera e óleos essenciais para nutrir profundamente.</p>
+      </div>
+      <div class="card">
+        <img src="imagens/sabonete_natural.png" alt="Sabonete Natural">
+        <h3>Sabonete Natural</h3>
+        <p>Produzido com argila branca e manteiga de karité.</p>
+      </div>
+      <div class="card">
+        <img src="imagens/serum_facial.png" alt="Sérum Facial">
+        <h3>Sérum Facial</h3>
+        <p>Com vitamina C e antioxidantes que revitalizam a pele.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="container" id="equipe">
+    <h2>Nosso Time</h2>
+    <div class="team">
+      <div class="card">
+        <img src="imagens/fundador_ceo.png" alt="Sophie Evans">
+        <h3>Sophie Evans</h3>
+        <p>CEO & Fundadora</p>
+      </div>
+      <div class="card">
+        <img src="imagens/diretor_produto.png" alt="Ethan Chen">
+        <h3>Ethan Chen</h3>
+        <p>Head de Pesquisa</p>
+      </div>
+      <div class="card">
+        <img src="imagens/diretor_mkt.png" alt="Aisha Patel">
+        <h3>Aisha Patel</h3>
+        <p>Diretora de Marketing</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="hero container" id="contato">
+    <h2>Pronta para se cuidar de forma natural?</h2>
+    <p>Cadastre-se para receber novidades e promoções exclusivas.</p>
+    <a href="cadastro_form.html" class="btn">Quero me cadastrar</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 TerraGlow. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
